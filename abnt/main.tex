@@ -1,0 +1,131 @@
+% =============================================================================
+% Jumper Guard - Documento do Projeto Final (Elas+Tech)
+% Formatacao ABNT com a classe abntex2 (ja instalada no Overleaf)
+% Compilador: pdfLaTeX  |  Bibliografia: BibTeX (abntex2cite)
+% Trechos marcados com \preencher{...} aparecem em vermelho no PDF: complete-os.
+% =============================================================================
+\documentclass[
+	12pt,
+	openright,
+	oneside,
+	a4paper,
+	chapter=TITLE,
+	english,
+	brazil
+]{abntex2}
+
+% ---------------------------------------------------------------- Pacotes
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{indentfirst}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit}
+\usepackage[brazilian,hyperpageref]{backref}
+\usepackage[alf]{abntex2cite}
+
+% ---------------------------------------------------------------- Marcador do que falta completar
+\newcommand{\preencher}[1]{\textcolor{red}{\textbf{[PREENCHER: #1]}}}
+
+% ---------------------------------------------------------------- Codigo-fonte
+\lstset{
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	frame=single,
+	columns=fullflexible,
+	keepspaces=true,
+	showstringspaces=false,
+	literate={á}{{\'a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1
+	         {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ô}{{\^o}}1 {ú}{{\'u}}1
+	         {ç}{{\c{c}}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Ç}{{\c{C}}}1
+}
+
+% ---------------------------------------------------------------- Dados do trabalho
+\input{dados}
+
+% ---------------------------------------------------------------- Backref (paginas que citam cada referencia)
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{%
+	\ifcase #1 Nenhuma citação no texto.%
+	\or Citado na página #2.%
+	\else Citado #1 vezes nas páginas #2.%
+	\fi}
+
+% ---------------------------------------------------------------- PDF
+\makeatletter
+\hypersetup{
+	pdftitle={\@title},
+	pdfauthor={\@author},
+	pdfsubject={\imprimirpreambulo},
+	pdfkeywords={Pix, golpes, machine learning, Spring Boot, assistente virtual},
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=black,
+	filecolor=black,
+	urlcolor=blue,
+	bookmarksdepth=4
+}
+\makeatother
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+
+% =============================================================================
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+% ---------------------------------------------------------------- Pre-textuais
+\imprimircapa
+\imprimirfolhaderosto*
+\input{pretextuais/resumo}
+\input{pretextuais/abstract}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\input{pretextuais/siglas}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ---------------------------------------------------------------- Textuais
+\textual
+
+\input{capitulos/01-introducao}
+\input{capitulos/02-fundamentacao}
+\input{capitulos/03-metodologia}
+\input{capitulos/04-requisitos}
+\input{capitulos/05-arquitetura}
+\input{capitulos/06-implementacao}
+\input{capitulos/07-testes}
+\input{capitulos/08-resultados}
+\input{capitulos/09-conclusao}
+
+% ---------------------------------------------------------------- Pos-textuais
+\postextual
+\bibliography{referencias}
+
+\begin{apendicesenv}
+\partapendices
+\input{apendices/a-endpoints}
+\input{apendices/b-fluxogramas}
+\end{apendicesenv}
+
+\end{document}

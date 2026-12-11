@@ -1,0 +1,10 @@
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+Scams carried out through Pix, Brazil's instant payment system, such as fake relative and fake customer service schemes, exploit the speed of instant transfers: by the time victims notice the fraud, the money has already left their account. This work presents Jumper Guard, a simulated digital account that analyzes every Pix transfer before the balance is changed. The solution consists of a layered Java API built with Spring Boot and backed by PostgreSQL; a Python API built with FastAPI that serves a Random Forest classifier, trained by the team, to estimate the risk of each transaction; a virtual assistant built with Spring AI and the Groq service, with its own personality and conversation memory; and a web interface built with Next.js. When the estimated risk is high, the transfer enters a Preventive Pause and only proceeds after the customer's review. Business rules ensure that the model and the assistant only provide information, while decisions remain with the backend and the customer, and that age is never used on its own as a risk criterion. The system was deployed to the cloud and validated with automated unit and integration tests. The results show that a verification step can be added to the Pix flow without harming the experience of low-risk transactions.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Keywords}: Pix. Scam prevention. Machine learning. Virtual assistant. Spring Boot.
+\end{otherlanguage*}
+\end{resumo}

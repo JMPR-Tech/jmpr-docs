@@ -1,0 +1,66 @@
+\chapter{Arquitetura da solução}\label{cap:arquitetura}
+
+\section{Visão geral}
+
+O Jumper Guard é composto por quatro partes independentes que se comunicam por HTTP, conforme a \autoref{fig:arquitetura}. A interface web conversa apenas com o backend. O backend é o único componente que acessa o banco de dados e que chama os serviços externos: a API de aprendizado de máquina, para classificar o risco de cada Pix, e o Groq, para gerar as respostas do assistente. Essa centralização garante que todas as decisões passem pelas regras de negócio (RN16).
+
+\begin{figure}[htb]
+	\centering
+	\caption{Arquitetura do Jumper Guard}
+	\label{fig:arquitetura}
+	\begin{tikzpicture}[
+		node distance=1.2cm and 1.5cm,
+		bloco/.style={draw, rounded corners, align=center, minimum width=3.2cm, minimum height=1.1cm, font=\small},
+		banco/.style={draw, cylinder, shape border rotate=90, aspect=0.25, align=center, minimum width=2.6cm, minimum height=1.3cm, font=\small},
+		seta/.style={-{Latex[length=2mm]}, thick},
+		rotulo/.style={font=\footnotesize, fill=white, inner sep=1pt}
+	]
+		\node[bloco] (cliente) {Cliente\\(navegador)};
+		\node[bloco, right=of cliente] (front) {Interface web\\Next.js (Vercel)};
+		\node[bloco, right=of front] (back) {Backend\\Java + Spring Boot\\(Render)};
+		\node[banco, below=of back] (db) {PostgreSQL\\(Neon)};
+		\node[bloco, above right=0.6cm and 1.2cm of back] (ml) {API de ML\\Python + FastAPI\\(Render)};
+		\node[bloco, below right=0.6cm and 1.2cm of back] (groq) {Groq (LLM)\\via Spring AI};
+
+		\draw[seta] (cliente) -- (front);
+		\draw[seta] (front) -- node[rotulo, above] {REST} (back);
+		\draw[seta] (back) -- node[rotulo, right] {JPA} (db);
+		\draw[seta] (back) -- node[rotulo, sloped, above] {risco do Pix} (ml);
+		\draw[seta] (back) -- node[rotulo, sloped, below] {chat} (groq);
+	\end{tikzpicture}
+	\fonte{Elaborado pelas autoras.}
+\end{figure}
+
+\section{Backend em camadas}
+
+A API principal segue a organização em pacotes por responsabilidade, apresentada na \autoref{tab:pacotes}.
+
+\begin{table}[htb]
+	\centering
+	\caption{Pacotes do backend}
+	\label{tab:pacotes}
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		\textbf{Pacote} & \textbf{Responsabilidade} \\
+		\midrule
+		\texttt{controller} & Recebe as requisições HTTP e devolve as respostas \\
+		\texttt{service} & Regras de negócio e controle transacional \\
+		\texttt{repository} & Acesso ao banco de dados com Spring Data JPA \\
+		\texttt{model} & Entidades persistidas e enumerações de estado \\
+		\texttt{dto} & Objetos de entrada e saída da API, com validação \\
+		\texttt{mapper} & Conversão entre entidades e DTOs \\
+		\texttt{client} & Comunicação com a API de ML e com o Groq \\
+		\texttt{exception} & Exceções de negócio e tratamento global de erros \\
+		\texttt{config} & Segurança, CORS, documentação e perfis de execução \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Elaborado pelas autoras.}
+\end{table}
+
+\section{Modelo de dados}
+
+As principais entidades são: \textbf{Cliente}, com dados cadastrais e senha armazenada como \textit{hash}; \textbf{Conta}, vinculada a uma única cliente, com saldo e configurações de proteção; \textbf{Depósito}; \textbf{TransacaoPix}, com contas de origem e destino, valor, estado, classificação de risco e datas de solicitação, verificação e confirmação; \textbf{Movimentação}, que compõe o extrato e está ligada à transação Pix que a originou; e \textbf{Conversa} e \textbf{Mensagem}, que guardam o histórico do assistente. As tabelas são geradas pelo Hibernate a partir das entidades.
+
+\section{Ambientes}
+
+O sistema possui dois ambientes. No \textbf{local}, o PostgreSQL roda em contêiner Docker e cada serviço é iniciado na máquina da desenvolvedora; por padrão, o backend usa um classificador de risco simulado, o que permite trabalhar sem a API de ML. Em \textbf{produção}, o backend e a API de ML são publicados no Render a partir de imagens Docker, o banco de dados fica no Neon e a interface na Vercel. As diferenças entre os ambientes são definidas por perfis do Spring e variáveis de ambiente, como a URL do banco, a URL da API de ML, a escolha do classificador e a chave do Groq.

@@ -1,0 +1,80 @@
+\chapter{Metodologia}\label{cap:metodologia}
+
+\section{Organização da equipe}
+
+O projeto foi desenvolvido pela equipe JMPR-Tech, composta por \preencher{número} integrantes, entre \preencher{data de início} e 10 de dezembro de 2026. O trabalho foi dividido por frentes (backend, aprendizado de máquina, assistente virtual, interface web e documentação), com revisão cruzada entre as integrantes. A \autoref{tab:equipe} apresenta a divisão de responsabilidades.
+
+\begin{table}[htb]
+	\centering
+	\caption{Divisão de responsabilidades da equipe}
+	\label{tab:equipe}
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		\textbf{Integrante} & \textbf{Principais responsabilidades} \\
+		\midrule
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\preencher{Nome} & \preencher{frentes e módulos} \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Elaborado pelas autoras.}
+\end{table}
+
+\section{Gestão das tarefas}
+
+As tarefas foram organizadas em um quadro Kanban no Trello, com listas de \textit{backlog} por frente (backend, aprendizado de máquina, interface e bônus), \enquote{Pronto para desenvolvimento}, \enquote{Andamento}, \enquote{Revisão}, \enquote{Concluído DEV} e \enquote{Concluído PROD}. Cada cartão descrevia o objetivo, as atividades, os critérios de conclusão e as dependências, o que permitiu que o trabalho avançasse em paralelo e que cada integrante soubesse quando uma tarefa podia ser considerada pronta.
+
+\section{Documentação de planejamento}
+
+Antes da implementação de cada módulo, a equipe registrou em documentos compartilhados as decisões que orientaram o código:
+
+\begin{itemize}
+	\item \textbf{Regras de negócio} dos módulos de clientes, Pix e segurança, com validações, estados, exceções, cenários mínimos de teste e pontos ainda a confirmar;
+	\item \textbf{Definição das classes} Cliente, Conta, Depósito, TransacaoPix e Movimentação, com campos, tipos, enumerações, relacionamentos e DTOs;
+	\item \textbf{Contrato da API} de Pix e movimentações e \textbf{planejamento da API de aprendizado de máquina}, com endpoints, formato de entrada e saída e estrutura do repositório;
+	\item \textbf{Fluxogramas} das operações de cliente (cadastro, listagem, consulta e atualização), apresentados no \autoref{ap:fluxogramas};
+	\item \textbf{Guias de configuração} do ambiente local do backend e da API de aprendizado de máquina, além de uma coleção do Postman para testar os endpoints.
+\end{itemize}
+
+Os pontos marcados como pendentes nesses documentos foram resolvidos durante a implementação; as regras consolidadas estão no \autoref{cap:requisitos}.
+
+\section{Fluxo de versionamento}
+
+O código foi versionado no GitHub, na organização JMPR-Tech, em quatro repositórios: \texttt{jmpr-backend}, \texttt{jmpr-ml}, \texttt{jmpr-frontend} e \texttt{jmpr-docs}. Foram adotadas as seguintes práticas:
+
+\begin{itemize}
+	\item \textbf{Branches}: a \texttt{main} guarda a versão de entrega e a \texttt{develop} integra o trabalho da equipe; cada tarefa é desenvolvida em uma branch própria, criada a partir da \texttt{develop};
+	\item \textbf{Proteção}: as branches \texttt{main} e \texttt{develop} são protegidas, sem envio direto, sem exclusão e sem reescrita de histórico; todo código entra por \textit{pull request};
+	\item \textbf{Revisão}: cada \textit{pull request} precisa de ao menos uma aprovação, e alterações sensíveis (Pix, aprendizado de máquina e segurança) foram combinadas com duas aprovações;
+	\item \textbf{Mensagens de commit}: padrão \textit{Conventional Commits}, com tipo e escopo, por exemplo \texttt{feat(pix): ...} e \texttt{test(assistente): ...} \cite{conventionalcommits};
+	\item \textbf{Segredos}: chaves de API e senhas ficam em variáveis de ambiente; o repositório contém apenas um arquivo de exemplo, sem valores.
+\end{itemize}
+
+\section{Ferramentas}
+
+A \autoref{tab:ferramentas} resume as principais tecnologias utilizadas em cada parte do sistema.
+
+\begin{table}[htb]
+	\centering
+	\caption{Tecnologias utilizadas}
+	\label{tab:ferramentas}
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		\textbf{Parte} & \textbf{Tecnologias} \\
+		\midrule
+		Backend & Java 21, Spring Boot, Spring Data JPA, Hibernate, Bean Validation, Spring Security, Springdoc (Swagger) \\
+		Banco de dados & PostgreSQL (Docker no ambiente local, Neon em produção) \\
+		Aprendizado de máquina & Python, pandas, scikit-learn, joblib, FastAPI, Pydantic \\
+		Assistente virtual & Spring AI, Groq \\
+		Interface web & Next.js, React, TypeScript, Tailwind CSS \\
+		Testes & JUnit 5, Mockito, MockMvc, pytest \\
+		Implantação & Docker, Render, Neon, Vercel \\
+		Gestão & GitHub, Trello, Figma \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Elaborado pelas autoras.}
+\end{table}

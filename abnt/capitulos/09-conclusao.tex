@@ -1,0 +1,16 @@
+\chapter{Considerações finais}\label{cap:conclusao}
+
+Este trabalho apresentou o Jumper Guard, uma conta digital simulada que acrescenta ao fluxo do Pix uma etapa de análise de risco e de reflexão antes que o dinheiro saia da conta. A combinação de um modelo de aprendizado de máquina, de regras de negócio aplicadas pelo backend e de um assistente que explica a situação em linguagem simples mostrou que é possível proteger a cliente sem tirar dela a decisão: transferências de baixo risco seguem normalmente, e as de alto risco entram em Pausa Preventiva para revisão.
+
+Ao longo do desenvolvimento, a equipe aplicou na prática conceitos de arquitetura em camadas, persistência com JPA, controle transacional, integração entre serviços, aprendizado de máquina, modelos de linguagem, testes automatizados, versionamento colaborativo e implantação em nuvem.
+
+\section{Trabalhos futuros}
+
+\begin{itemize}
+	\item \textbf{Autenticação com JWT}: identificar a cliente em cada requisição, restringir o acesso às próprias contas e extratos e vincular cada conversa do assistente à sua titular;
+	\item \textbf{Assistente com acesso aos dados da cliente}: com a autenticação, permitir que o assistente consulte, de forma segura e somente leitura, informações como o estado de um Pix em Pausa Preventiva;
+	\item \textbf{Integração completa da interface web} com a API, incluindo extrato, central de segurança e assistente;
+	\item \textbf{Pausa Preventiva em caso de falha da análise}: quando a API de ML estiver indisponível, encaminhar a transferência para verificação em vez de recusá-la;
+	\item \textbf{Migrações versionadas do banco de dados}, por exemplo com Flyway, e execução automática dos testes a cada \textit{pull request};
+	\item \textbf{Evolução do modelo}: ampliar o conjunto de dados, monitorar o desempenho em uso e retreinar periodicamente.
+\end{itemize}

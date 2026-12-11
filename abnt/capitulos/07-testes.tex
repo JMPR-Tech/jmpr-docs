@@ -1,0 +1,48 @@
+\chapter{Testes}\label{cap:testes}
+
+\section{Estratégia}
+
+Os testes foram escritos junto com as funcionalidades e executados antes de cada \textit{pull request}. Foram utilizados dois níveis:
+
+\begin{itemize}
+	\item \textbf{Testes unitários}: verificam as regras de cada serviço de forma isolada, substituindo dependências por objetos simulados (\textit{mocks}) com Mockito. São rápidos e não dependem de banco de dados;
+	\item \textbf{Testes de integração}: sobem a aplicação completa e exercitam as rotas HTTP com MockMvc, usando um banco PostgreSQL exclusivo para testes, recriado a cada execução.
+\end{itemize}
+
+Os serviços externos (Groq e API de ML) são sempre simulados nos testes do backend, o que permite reproduzir situações difíceis de provocar na prática, como tempo esgotado, resposta vazia ou indisponibilidade, sem custo e sem depender da rede.
+
+\section{Cenários cobertos}
+
+A \autoref{tab:testes} resume os principais cenários verificados em cada módulo.
+
+\begin{longtable}{@{}p{3.2cm}p{11cm}@{}}
+	\caption{Principais cenários de teste}\label{tab:testes}\\
+	\toprule
+	\textbf{Módulo} & \textbf{Cenários} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Módulo} & \textbf{Cenários} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	Cliente e conta & CPF e e-mail duplicados, dados inválidos, criação automática da conta, geração do número da conta, débito e crédito sob concorrência, saldo nunca negativo e reversão em caso de falha \\
+	Depósito & Valor zero ou negativo, conta inexistente ou inativa, consulta por conta e por identificador \\
+	Pix & Destinatária inexistente, Pix para a própria conta, saldo insuficiente, estado inicial conforme o risco, confirmação duplicada, cancelamento sem impacto no saldo \\
+	Extrato & Filtros por tipo e período, período inválido, extrato vazio, consulta restrita à conta, movimentações geradas por depósito e por Pix, consistência entre saldo e extrato \\
+	Assistente & Validação da mensagem (vazia, só espaços, acima de 1000 caracteres), criação e continuidade de conversas, memória, falhas do Groq (502 e 504) e do banco (500) sem perda de histórico, garantia de que pedidos de Pix ou de troca de instruções não alteram a conta nem o \textit{prompt} de sistema \\
+	API de ML & Campos ausentes, nulos ou com tipo incorreto, JSON malformado, modelo total ou parcialmente indisponível (503), falha na previsão (500), recuperação após falha, formato da resposta e ausência de dados sensíveis nas mensagens de erro \\
+\end{longtable}
+\begin{center}
+	\vspace{-1em}
+	{\footnotesize Fonte: Elaborado pelas autoras.}
+\end{center}
+
+\section{Resultados da execução}
+
+\preencher{quantidade final de testes do backend e da API de ML, com data da execução}. Na última verificação feita durante a escrita deste documento, a suíte do backend na branch de integração executou 242 testes, sem falhas, e a API de ML contava com 66 testes aprovados.
+
+\section{Validação manual}
+
+Além dos testes automatizados, os fluxos foram validados manualmente pela documentação interativa (Swagger) no ambiente de produção, com clientes fictícias: cadastro, depósito, transferências Pix com confirmação, conferência dos saldos após cada operação e conversa com o assistente.

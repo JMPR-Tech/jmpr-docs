@@ -1,0 +1,37 @@
+\chapter{Resultados}\label{cap:resultados}
+
+O sistema foi publicado e está acessível nos endereços da \autoref{tab:producao}.
+
+\begin{table}[htb]
+	\centering
+	\caption{Endereços do sistema em produção}
+	\label{tab:producao}
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		\textbf{Serviço} & \textbf{Endereço} \\
+		\midrule
+		Interface web & \url{https://jmpr-frontend.vercel.app} \\
+		Backend (Swagger) & \url{https://jumperguard-backend.onrender.com/swagger-ui/index.html} \\
+		API de ML (Swagger) & \url{https://jumperguard-ml.onrender.com/docs} \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Elaborado pelas autoras.}
+\end{table}
+
+Os requisitos obrigatórios do projeto foram atendidos: API em Java com Spring Boot organizada em camadas; entidades persistidas com JPA em PostgreSQL; tratamento de erros com mensagens claras; assistente virtual com personalidade e memória; modelo de aprendizado de máquina treinado pela equipe em Python; código no GitHub com documentação de execução; e chaves mantidas exclusivamente em variáveis de ambiente.
+
+Na validação em produção, transferências para destinatárias já conhecidas e com valores compatíveis com o saldo foram classificadas como de risco baixo e seguiram para a confirmação. Consultado diretamente com os mesmos atributos, o modelo classificou como de risco alto as transferências que combinavam destino novo, conta de destino recém-criada e valor próximo do saldo total, cenário típico dos golpes descritos no \autoref{cap:introducao}. Nesses casos, o fluxo do backend direciona a transferência para a Pausa Preventiva.
+
+\preencher{capturas de tela do sistema em funcionamento: Swagger, fluxo do Pix com Pausa Preventiva, conversa com o assistente e telas da interface}
+
+\section{Desafios e aprendizados}
+
+\begin{itemize}
+	\item \textbf{Integração entre serviços}: alinhar o contrato entre o backend em Java e a API em Python (nomes de campos, valores aceitos e formato das respostas) exigiu documentação e testes dos dois lados;
+	\item \textbf{Consistência financeira}: garantir que débito, crédito e extrato ocorressem juntos, mesmo com operações simultâneas, levou ao uso de transações e bloqueios no banco de dados;
+	\item \textbf{Assistente responsável}: foi necessário definir no \textit{prompt} o que o assistente não pode fazer, e testar que pedidos de transferência ou de troca de instruções não tinham efeito;
+	\item \textbf{Trabalho em equipe com Git}: o uso de branches protegidas, revisão obrigatória e mensagens padronizadas exigiu disciplina, mas evitou que alterações não revisadas chegassem às versões de integração e de entrega;
+	\item \textbf{Ambiente de produção}: o repouso dos serviços no plano gratuito e a configuração por variáveis de ambiente foram pontos de atenção na preparação da demonstração.
+\end{itemize}
+
+\preencher{aprendizados pessoais ou da equipe que queiram acrescentar}
