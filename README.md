@@ -113,3 +113,7 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 - Documento do projeto (ABNT): _link a preencher_
 - Slides da apresentação: _link a preencher_
 - Vídeo do sistema rodando: _link a preencher_
+
+#### Equipe
+
+Equipe **JMPR-Tech**: [@KamzMello](https://github.com/KamzMello), [@Maria-Eduarda-silva18](https://github.com/Maria-Eduarda-silva18), [@mdouracyfreire](https://github.com/mdouracyfreire), [@Milly56](https://github.com/Milly56), [@pamelaprpn](https://github.com/pamelaprpn) e [@raffashefc](https://github.com/raffashefc).
