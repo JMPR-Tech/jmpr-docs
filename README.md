@@ -2,7 +2,7 @@
 
 Conta digital simulada que protege os clientes contra golpes no Pix.
 
-Projeto final do programa **Elas+Tech**, desenvolvido pela equipe **JMPR-Tech**.
+Projeto final do programa **ElasTech**, desenvolvido pela equipe **JMPR-Tech**.
 
 #### O problema
 
