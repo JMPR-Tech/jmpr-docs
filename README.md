@@ -1,14 +1,14 @@
-# Jumper Guard
+#### Jumper Guard
 
 Conta digital simulada que protege os clientes contra golpes no Pix.
 
 Projeto final do programa **Elas+Tech**, desenvolvido pela equipe **JMPR-Tech**.
 
-## O problema
+#### O problema
 
 Golpes no Pix acontecem em segundos: um falso parente com número novo pede dinheiro com urgência, uma falsa central de atendimento pressiona por uma transferência. Quando a vítima percebe, o dinheiro já saiu da conta.
 
-## A solução
+#### A solução
 
 O Jumper Guard analisa cada Pix **antes** de o dinheiro sair:
 
@@ -19,7 +19,7 @@ O Jumper Guard analisa cada Pix **antes** de o dinheiro sair:
 
 Quem decide é sempre o backend e o cliente. O modelo de ML e o assistente só informam (RN16).
 
-### Fluxo de um Pix
+#### Fluxo de um Pix
 
 ```mermaid
 flowchart TD
@@ -35,7 +35,7 @@ flowchart TD
 
 O saldo só muda quando o Pix é confirmado. Débito e crédito acontecem na mesma transação: se uma parte falhar, nada é gravado (RN12).
 
-## Arquitetura
+#### Arquitetura
 
 ```mermaid
 flowchart LR
@@ -53,7 +53,7 @@ flowchart LR
 | [jmpr-frontend](https://github.com/JMPR-Tech/jmpr-frontend) | Telas do cliente: cadastro, dashboard, Pix, extrato, central de segurança e assistente | Next.js, React, TypeScript, Tailwind CSS |
 | jmpr-docs (este) | Visão geral do projeto e documentação | — |
 
-## Em produção
+#### Em produção
 
 | Serviço | Endereço |
 |---|---|
@@ -64,7 +64,7 @@ flowchart LR
 
 Backend e API de ML ficam no Render, o banco no Neon e o frontend na Vercel. No plano gratuito do Render, o primeiro acesso depois de um tempo sem uso pode levar até um minuto.
 
-## Como rodar localmente
+#### Como rodar localmente
 
 Cada repositório tem o passo a passo completo no próprio README. A ordem para subir tudo junto:
 
@@ -74,7 +74,7 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 4. **Assistente (opcional):** defina `GROQ_API_KEY` antes de subir o backend. Sem a chave, o resto funciona e o chat responde 502.
 5. **Frontend** ([README do front](https://github.com/JMPR-Tech/jmpr-frontend#readme)): `npm install` e `npm run dev`. As telas ficam em http://localhost:3000.
 
-## Regras de negócio
+#### Regras de negócio
 
 | Regra | Descrição |
 |---|---|
@@ -104,19 +104,19 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 
 As regras completas, os fluxogramas e o documento do projeto ficam na pasta [`abnt/`](abnt/).
 
-## Próximos passos
+#### Próximos passos
 
 - Login com JWT e conversas do assistente ligadas a cada cliente.
 - Integrar no frontend o extrato, a central de segurança e o assistente (cadastro, conta e Pix já estão integrados).
 - Migrações de banco com Flyway e testes automáticos a cada PR (CI).
 
-## Documentação
+#### Documentação
 
-- Documento do projeto (ABNT): _link a preencher_
+- Documento do projeto (ABNT): fonte em LaTeX na pasta [`abnt/`](abnt/) (instruções em [`abnt/LEIA-ME.md`](abnt/LEIA-ME.md))
 - Slides da apresentação: _link a preencher_
 - Vídeo do sistema rodando: _link a preencher_
 
-## Equipe
+#### Equipe
 
 | Nome | GitHub | Papel |
 |---|---|---|
