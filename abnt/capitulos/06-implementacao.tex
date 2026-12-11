@@ -26,7 +26,28 @@ A classificação de risco é obtida por meio da interface \texttt{Classificador
 
 O modelo foi treinado pela equipe em Python com o algoritmo Random Forest \cite{breiman2001random, pedregosa2011scikit}. Os atributos utilizados são: idade da cliente, tipo de conta, tipo de transação, modalidade, categoria, valor, saldo antes da operação, se o destino é novo, idade da conta de destino em dias e quantidade de transações nas últimas 24 horas. Os atributos categóricos são normalizados e convertidos em variáveis indicadoras, na mesma ordem de colunas usada no treino.
 
-\preencher{origem e tamanho do conjunto de dados, tratamento e limpeza, divisão entre treino e teste, métricas obtidas (acurácia, precisão, revocação, F1) e justificativa da escolha do algoritmo}
+O modelo foi desenvolvido pela equipe no Projeto 3 do programa (o detector de fraudes do Banco Elas), a partir de uma base de 1.300 transações bancárias simuladas, das quais 52 eram fraudes (4\%). A limpeza substituiu três idades acima de 100 anos pela mediana, excluiu registros com valor negativo ou ausente, preencheu categorias ausentes com \texttt{nao\_informada}, padronizou grafias e removeu oito duplicatas. Restaram 1.281 registros, preservando as 52 fraudes. Foi criado ainda o atributo \texttt{valor\_redondo}, que indica valores múltiplos de 500, e os atributos categóricos foram convertidos em 27 variáveis numéricas.
+
+Como a base é desbalanceada, a acurácia não serve como critério: classificar todas as transações como normais já acertaria cerca de 96\% delas, sem detectar nenhuma fraude. Por isso, a avaliação priorizou a precisão e a revocação (\textit{recall}) da classe fraude. A comparação inicial usou divisão estratificada de 70\% para treino e 30\% para teste; em seguida, os algoritmos foram comparados por validação cruzada estratificada com cinco partições, conforme a \autoref{tab:ml-metricas}.
+
+\begin{table}[htb]
+	\centering
+	\caption{Comparação dos algoritmos na validação cruzada}
+	\label{tab:ml-metricas}
+	\begin{tabularx}{\textwidth}{Xrr}
+		\toprule
+		\textbf{Modelo} & \textbf{Precisão média} & \textbf{Revocação média} \\
+		\midrule
+		\textbf{Random Forest} & \textbf{98,18\%} & \textbf{88,55\%} \\
+		Árvore de decisão & 88,55\% & 86,55\% \\
+		Random Forest com classes balanceadas & 96,36\% & 75,09\% \\
+		Regressão logística & 89,33\% & 40,55\% \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Elaborado pelas autoras.}
+\end{table}
+
+O Random Forest, com 100 árvores, obteve o melhor resultado nas duas métricas e foi o escolhido. Também foram avaliados os limiares de decisão 0,5, 0,3 e 0,1: reduzir o limiar não detectou mais fraudes no conjunto de teste (15 de 16 em todos os casos) e aumentou os falsos positivos (3, 5 e 21), por isso foi mantido o limiar de 0,5. O modelo final foi treinado com os 1.281 registros. Como a base é pequena e simulada, essas métricas são experimentais e não podem ser generalizadas para o sistema bancário real.
 
 O modelo treinado e a lista de colunas são salvos em arquivos \texttt{.joblib} e carregados na inicialização da API de ML, construída com FastAPI. O endpoint \texttt{POST /api/v1/analise-risco} recebe os atributos da transação e devolve a classificação (\texttt{NORMAL} ou \texttt{SUSPEITA}), o nível de risco (\texttt{BAIXO} ou \texttt{ALTO}), a pontuação entre 0 e 1 e o nome do modelo. A \autoref{lst:ml-resposta} mostra um exemplo de resposta. Os dados de entrada são validados com Pydantic, e as respostas de erro seguem um formato padronizado que não expõe detalhes internos (códigos 422, 500 e 503).
 
