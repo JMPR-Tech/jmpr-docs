@@ -113,9 +113,3 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 - Documento do projeto (ABNT): _link a preencher_
 - Slides da apresentação: _link a preencher_
 - Vídeo do sistema rodando: _link a preencher_
-
-#### Equipe
-
-| Nome | GitHub | Papel |
-|---|---|---|
-| _a preencher_ | | |
