@@ -102,8 +102,6 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 | RN22 | Pix fora do horário de proteção recebe aviso, mas não é bloqueado só pelo horário (o intervalo pode passar da meia-noite) |
 | RN23 | Risco alto sempre exige verificação; falha na análise nunca vira risco baixo |
 
-As regras completas, os fluxogramas e o documento do projeto ficam na pasta [`abnt/`](abnt/).
-
 #### Próximos passos
 
 - Login com JWT e conversas do assistente ligadas a cada cliente.
@@ -112,7 +110,7 @@ As regras completas, os fluxogramas e o documento do projeto ficam na pasta [`ab
 
 #### Documentação
 
-- Documento do projeto (ABNT): fonte em LaTeX na pasta [`abnt/`](abnt/) (instruções em [`abnt/LEIA-ME.md`](abnt/LEIA-ME.md))
+- Documento do projeto (ABNT): _link a preencher_
 - Slides da apresentação: _link a preencher_
 - Vídeo do sistema rodando: _link a preencher_
 
