@@ -48,9 +48,9 @@ flowchart LR
 
 | Repositório | O que é | Tecnologias |
 |---|---|---|
-| [jmpr-backend](https://github.com/JMPR-Tech/jmpr-backend) | API principal: clientes, contas, depósitos, Pix com análise de risco, extrato e assistente | Java 21, Spring Boot 4, Spring Data JPA, PostgreSQL, Spring AI (Groq), Swagger |
+| [jmpr-backend](https://github.com/JMPR-Tech/jmpr-backend) | API principal: clientes, login, contas, depósitos, Pix com análise de risco, extrato e assistente | Java 21, Spring Boot 4, Spring Data JPA, PostgreSQL, Spring AI (Groq), Swagger |
 | [jmpr-ml](https://github.com/JMPR-Tech/jmpr-ml) | API que carrega o modelo treinado e classifica o risco de cada Pix | Python, FastAPI, scikit-learn, pandas |
-| [jmpr-frontend](https://github.com/JMPR-Tech/jmpr-frontend) | Telas do cliente: cadastro, dashboard, Pix, extrato, central de segurança e assistente | Next.js, React, TypeScript, Tailwind CSS |
+| [jmpr-frontend](https://github.com/JMPR-Tech/jmpr-frontend) | Telas do cliente: cadastro, login, painel, conta e depósito, Pix, extrato, central de segurança, assistente e configurações | Next.js, React, TypeScript, Tailwind CSS |
 | jmpr-docs (este) | Visão geral do projeto e documentação | — |
 
 #### Em produção
@@ -62,7 +62,9 @@ flowchart LR
 | Backend (health) | https://jumperguard-backend.onrender.com/actuator/health |
 | API de ML (Swagger) | https://jumperguard-ml.onrender.com/docs |
 
-Backend e API de ML ficam no Render, o banco no Neon e o frontend na Vercel. No plano gratuito do Render, o primeiro acesso depois de um tempo sem uso pode levar até um minuto.
+Backend e API de ML ficam no Render, o banco no Neon e o frontend na Vercel. No plano gratuito do Render, o primeiro acesso depois de um tempo sem uso pode levar de 1 a 2 minutos; o front mostra um aviso enquanto a conexão é estabelecida. Quando o backend dorme ou reinicia, quem estava logado precisa entrar de novo.
+
+A branch `develop` fica publicada em **homologação**, para testar antes de ir para a `main`: backend em https://jumperguard-backend-hml.onrender.com (Swagger em `/swagger-ui/index.html`, health em `/actuator/health`).
 
 #### Como rodar localmente
 
@@ -70,9 +72,9 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 
 1. **Banco e backend** ([README do backend](https://github.com/JMPR-Tech/jmpr-backend#readme)): suba o PostgreSQL no Docker e rode `./mvnw spring-boot:run`. A API fica em http://localhost:8080.
 2. **API de ML** ([README do ML](https://github.com/JMPR-Tech/jmpr-ml#readme)): crie o ambiente virtual, instale com `pip install -r requirements.txt` e rode `uvicorn app.main:app --reload`. A API fica em http://localhost:8000.
-3. **Ligar o backend ao ML:** por padrão o backend usa um classificador simulado. Para usar o modelo, suba o backend com `ML_CLASSIFICADOR=real` e `ML_API_URL=http://localhost:8000`.
+3. **Ligar o backend ao ML:** por padrão o backend usa o modelo real, chamando a API de ML publicada no Render. Para usar a API de ML da sua máquina, suba o backend com `ML_API_URL=http://localhost:8000`. Para rodar sem a API de ML, use `ML_CLASSIFICADOR=mock` (classificador simulado).
 4. **Assistente (opcional):** defina `GROQ_API_KEY` antes de subir o backend. Sem a chave, o resto funciona e o chat responde 502.
-5. **Frontend** ([README do front](https://github.com/JMPR-Tech/jmpr-frontend#readme)): `npm install` e `npm run dev`. As telas ficam em http://localhost:3000.
+5. **Frontend** ([README do front](https://github.com/JMPR-Tech/jmpr-frontend#readme)): crie o `.env.local` com `NEXT_PUBLIC_API_URL=http://localhost:8080`, depois rode `npm install` e `npm run dev`. As telas ficam em http://localhost:3000.
 
 #### Regras de negócio
 
@@ -104,8 +106,10 @@ Cada repositório tem o passo a passo completo no próprio README. A ordem para 
 
 #### Próximos passos
 
-- Login com JWT e conversas do assistente ligadas a cada cliente.
-- Integrar no frontend o extrato, a central de segurança e o assistente (cadastro, conta e Pix já estão integrados).
+- Backend usar o cliente da sessão em todas as rotas e recusar o acesso a dados de outro cliente; depois, trocar a sessão em memória por JWT.
+- Rota que liste os Pix da conta, para o histórico de segurança e o "Aguardando verificação" completos.
+- Gravar as datas no horário de Brasília (`TZ=America/Sao_Paulo` no Render).
+- Recuperação de senha.
 - Migrações de banco com Flyway e testes automáticos a cada PR (CI).
 
 #### Documentação
